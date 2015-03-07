@@ -1,4 +1,4 @@
-[[home|home]] &rarr; api
+[[Home|Home]] &rarr; API
 - [[Sequencer]]
 - [[Song]]
 - [[Track]]
