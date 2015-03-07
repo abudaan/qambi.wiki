@@ -3,9 +3,10 @@
 
 #####properties
 
-- [[noteNameMode|Sequencer#noteNameMode]]
+- [[noteNameMode|Sequencer#notenamemode]]
+- [[debugLevel|Sequencer#debuglevel]]
 
 #####methods
 
 - [[init|Sequencer#init]]
-- [[createNote|Sequencer#createNote]]
+- [[createNote|Sequencer#createnote]]
