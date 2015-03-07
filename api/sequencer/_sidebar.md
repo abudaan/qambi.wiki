@@ -1,6 +1,10 @@
+[[home|home]] &rarr; [[api|API]] &arr; Sequencer
 
-####properties
+
+#####properties
 
 - [[noteNameMode|Sequencer#noteNameMode]]
 
-####methods
+#####methods
+
+- [[init|Sequencer#init]]
