@@ -1,2 +1,2 @@
-- [[API|api.home]]
-- [[Docs|docs.home]]
+- [[API|API]]
+- [[Docs|Documents]]

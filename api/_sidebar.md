@@ -1,7 +1,7 @@
 [[home|home]] &rarr; api
-- Sequencer
-- Song
-- Track
-- MidiEvent
-- AudioEvent
-- Note
+- [[Wiki Sequencer]]
+- [[Wiki Song]]
+- [[Wiki Track]]
+- [[Wiki MidiEvent]]
+- [[Wiki AudioEvent]]
+- [[Wiki Note]]
