@@ -1,4 +1,4 @@
-[[home|home]] &rarr; [[api|API]] &arr; Sequencer
+[[home|home]] &rarr; [[api|API]] &rarr; Sequencer
 
 
 #####properties
