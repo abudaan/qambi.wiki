@@ -1,2 +1,2 @@
-- [Docs](docs/docs_home.md)
-- [API](api/api_home.md)
+- [Docs](wiki/docs/docs_home.md)
+- [API](wiki/api/api_home.md)
