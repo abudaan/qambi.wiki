@@ -57,7 +57,7 @@ sequencer.init().then(
     }
   );
 ```
-In general the promise only gets rejected if the browser doesn't support the WebAudio API.
+In general the promise only gets rejected if the browser doesn't support the WebAudio API so it is pretty save to omit an onRejected callback.
 
 
 <br>
