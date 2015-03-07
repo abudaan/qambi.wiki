@@ -31,10 +31,10 @@ In the near feature scales will be added to place the use of accidentals within 
 #####.debugLevel
 *read write Number*
 
- - 0 &rarr logs errors only
- - 1 &rarr logs errors and warnings
- - 2 &rarr logs errors, warnings and info messages
- - 3 &rarr logs everything
+ - 0 &rarr; logs errors only
+ - 1 &rarr; logs errors and warnings
+ - 2 &rarr; logs errors, warnings and info messages
+ - 3 &rarr; logs everything
 
 The default value is `0`
 
