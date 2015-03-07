@@ -1,4 +1,4 @@
-#####.noteNameMode
+#####noteNameMode
 *read write String*
 
 There are 4 note name modes that you can choose from:
@@ -28,7 +28,7 @@ In the near feature scales will be added to place the use of accidentals within 
 
 
 <br>
-#####.debugLevel
+#####debugLevel
 *read write Number*
 
  - 0 &rarr logs errors only
@@ -39,7 +39,7 @@ In the near feature scales will be added to place the use of accidentals within 
 The default value is `0`
 
 <br>
-#####.init()
+#####init()
 
 Initializes the sequencer. You must call it before you can use the sequencer. It returns a promise:
 
@@ -61,7 +61,7 @@ In general the promise only gets rejected if the browser doesn't support the Web
 
 
 <br>
-#####.createNote()
+#####createNote()
 
 Returns a note object which with the following read-only properties:
 
