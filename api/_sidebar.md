@@ -1,3 +1,4 @@
+[home|home] -> api
 - Sequencer
 - Song
 - Track
