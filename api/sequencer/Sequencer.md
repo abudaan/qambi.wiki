@@ -1,7 +1,133 @@
-#####noteNameMode
+#####.noteNameMode
+*read write String*
 
-info about the note name mode
+There are 4 note name modes that you can choose from:
+
+ - `sharp` &rarr;  C, C#, D, D#, E, F, F#, G, G#, A, A#, B<br>
+ - `flat` &rarr;  C, Db, D, Eb, E, F, Gb, G, Ab, A, Bb, B<br>
+ - `enharmonic-sharp` &rarr; B#, C#, C##, D#, D##, E#, F#, F##, G#, G##, A#, A##<br>
+ - `enharmonic-flat` &rarr; Dbb, Db, Ebb, Eb, Fb, Gbb, Gb, Abb, Ab, Bbb, Bb, Cb<br>
+
+The default note name mode is `sharp`.
+
+You can also use the following statics:
+
+```javascript
+sequencer.SHARP
+sequencer.FLAT
+sequencer.ENHARMONIC_SHARP
+sequencer.ENHARMONIC_FLAT
+
+```
+
+In the near feature scales will be added to place the use of accidentals within a more or less harmonic context:
+
+`D-major` &rarr; D, E, F#, G, A, B, C# and for the chromatic notes the accidental # will be used: D#, E#, G#, A#, B#.<br>
+
+`D-major-molldur`&rarr; the chromatic note A# will be Bb because IV moll-dur in D is G, Bb, D and not G, A#, D.<br>
 
 
+<br>
+#####.debugLevel
+*read write Number*
 
-#####init()
+ - 0 &rarr logs errors only
+ - 1 &rarr logs errors and warnings
+ - 2 &rarr logs errors, warnings and info messages
+ - 3 &rarr logs everything
+
+The default value is `0`
+
+<br>
+#####.init()
+
+Initializes the sequencer. You must call it before you can use the sequencer. It returns a promise:
+
+```javascript
+
+sequencer.init().then(
+
+    function onFulFilled(){
+      // your stuff
+    },
+
+    function onRejected(e){
+      // something went wrong
+      alert(e);
+    }
+  );
+```
+In general the promise only gets rejected if the browser doesn't support the WebAudio API.
+
+
+<br>
+#####.createNote()
+
+Returns a note object which with the following read-only properties:
+
+`name` &rarr; the name of the note, a letter from A to G<br>
+`octave` &rarr; the octave, a number from -1 to 9<br>
+`fullName` &rarr; the name and the octave, e.g. C4 for central C<br>
+`number` &rarr; the midi note number<br>
+`frequency` &rarr; the frequency of the note<br>
+
+######arguments
+```javascript
+createNote(noteNumber)
+createNote(noteNumber, noteNameMode)
+createNote(noteName) // actually this is wrong because no value for octave is given; octave will default to 0
+createNote(noteName, noteNameMode)
+createNote(fullNoteName)
+createNote(fullNoteName, noteNameMode)
+createNote(noteName, octave)
+createNote(noteName, octave, noteNameMode)
+```
+
+All methods return a note object where all the above mentioned properties have the correct value. For instance if you want to know the note number of C#3 you could do this:
+
+`console.log(sequencer.createNote('C#3').number);`
+
+But there are also special shortcut methods for getting a property of a note based on another property:
+
+ - `getNoteName()`<br>
+ - `getNoteOctave()`<br>
+ - `getFullNoteName()`<br>
+ - `getNoteNumber()`<br>
+ - `getFrequency()`<br>
+
+These methods can be called with the same parameters as `createNote()`. For instance:
+
+`getNoteOctave(0)` &rarr; returns -1 because 0 is interpreted as the note number which is the note C-1.
+
+
+######examples:
+```javascript
+getFullNoteName('C#3', 'flat') // returns Db3
+getFullNoteName('C#', 3, 'flat') // same as above
+getFullNoteName('C#', '3', 'flat') // same as above
+
+getNoteName('Bb', 'sharp') // returns A#
+getNoteName('C', 'enharmonic-sharp') // returns B#
+getNoteName('C', 'enharmonic-flat') // returns Dbb
+
+getNoteOctave(60) // returns 4
+
+getFrequency('A4') // returns 440
+getFrequency('C4') // returns 261.626
+
+sequencer.pitch = 432 // Verdi tuning
+getFrequency('A4') // returns 432
+getFrequency('C4') // returns 256.869
+
+createNote(102) // returns {name: "F#", octave: 7, fullName: "F#7", number: 102, frequency: 2959.955}
+createNote(102, 'flat') // returns {name: "Gb", octave: 7, fullName: "Gb7", number: 102, frequency: 2959.955}
+
+createNote('E7') // returns {name: "E", octave: 7, fullName: "E7", number: 100, frequency: 2637.020}
+createNote('e7') // same as above
+createNote('E', 7) // same as above
+createNote('E', '7') // same as above
+createNote('E', '7', 'sharp') // same as above
+```
+######standards
+The naming of the note is according to the [scientific pitch notation](http://en.wikipedia.org/wiki/Scientific_pitch_notation), and the numbering and the frequency of the notes follows the [Midi Tuning Standard](http://en.wikipedia.org/wiki/MIDI_Tuning_Standard). The frequency is based on the pitch set for A4; the standard pitch is 440 Hz but you can change it by setting the value `sequencer.pitch`. The [central C](http://en.wikipedia.org/wiki/Middle_C) is C4 and has with A4 = 440 Hz a frequency of 261.626 Hz.
+

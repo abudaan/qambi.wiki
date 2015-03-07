@@ -4,4 +4,3 @@
 - [[Track]]
 - [[MidiEvent]]
 - [[AudioEvent]]
-- [[Note]]

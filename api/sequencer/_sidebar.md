@@ -8,3 +8,4 @@
 #####methods
 
 - [[init|Sequencer#init]]
+- [[createNote|Sequencer#createNote]]
