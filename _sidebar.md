@@ -1,3 +1,2 @@
-- [[Docs | wiki/docs_home.md]]
-- [[API | wiki/api_home.md]]
-- [API](wiki/api_home.md)
+- [[Docs|docs_home.md]]
+- [[API|api_home.md]]
