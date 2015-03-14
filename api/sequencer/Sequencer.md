@@ -247,3 +247,116 @@ On iOS the WebAudio context is initially muted and needs to be unmuted by user i
 The function `sequencer.unlockWebAudio()` is called when you call `song.play()`, which means that if you are calling `song.play()` in the eventlistener of a user interaction, the WebAudio context will be unmuted automatically and you don't need to worry about anything.
 
 However if you want to start your song by code, you should call `sequencer.unlockWebAudio()` on beforehand. This also applies if you call `sequencer.processEvent()` by code.
+
+
+
+
+
+
+<br>
+#####.SHARP
+Notename mode, uses note names: C, C#, D, D#, E, F, F#, G, G#, A, A#, B
+
+<br>
+#####.FLAT
+Notename mode, uses note names: C, Db, D, Eb, E, F, Gb, G, Ab, A, Bb, B
+
+<br>
+#####.ENHARMONIC_SHARP
+Notename mode, uses note names: B#, C#, C##, D#, D##, E#, F#, F##, G#, G##, A#, A##
+
+
+<br>
+#####.ENHARMONIC_FLAT
+Notename mode, uses note names: Dbb, Db, Ebb, Eb, Fb, Gbb, Gb, Abb, Ab, Bbb, Bb, Cb
+
+
+<br>
+#####.NOTE_OFF
+MIDI event type number 128
+
+<br>
+#####.NOTE_ON
+MIDI event type number 144
+
+
+<br>
+#####.POLY_PRESSURE
+MIDI event type number 160
+
+<br>
+#####.CONTROL_CHANGE
+MIDI event type number 176
+
+<br>
+#####.PROGRAM_CHANGE
+MIDI event type number 192
+
+<br>
+#####.CHANNEL_PRESSURE
+MIDI event type number 208
+
+<br>
+#####.PITCH_BEND
+MIDI event type number 224
+
+<br>
+#####.SYSTEM_EXCLUSIVE
+MIDI event type number 240
+
+<br>
+#####.MIDI_TIMECODE
+MIDI event type number 241
+
+<br>
+#####.SONG_POSITION
+MIDI event type number 242
+
+<br>
+#####.SONG_SELECT
+MIDI event type number 243
+
+<br>
+#####.TUNE_REQUEST
+MIDI event type number 246
+
+<br>
+#####.EOX
+MIDI event type number 247
+
+<br>
+#####.TIMING_CLOCK
+MIDI event type number 248
+
+<br>
+#####.START
+MIDI event type number 250
+
+<br>
+#####.CONTINUE
+MIDI event type number 251
+
+<br>
+#####.STOP
+MIDI event type number 252
+
+<br>
+#####.ACTIVE_SENSING
+MIDI event type number 254
+
+<br>
+#####.SYSTEM_RESET
+MIDI event type number 255
+
+<br>
+#####.TEMPO
+Tempo event, used to change the tempo of a song.
+
+<br>
+#####.TIME_SIGNATURE
+Time signature event, used to change the time signature of a song.
+
+<br>
+#####.END_OF_TRACK
+Event that indicates the end of a track
+
