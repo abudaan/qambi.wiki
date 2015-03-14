@@ -3,10 +3,20 @@
 
 #####properties
 
-- [[noteNameMode|Sequencer#notenamemode]]
+- [[activeSongs|Sequencer#activesongs]]
+- [[audioContext|Sequencer#audiocontext]]
 - [[debugLevel|Sequencer#debuglevel]]
+- [[noteNameMode|Sequencer#notenamemode]]
+- [[masterVolume|Sequencer#mastervolume]]
+- [[midiInputs|Sequencer#midiinputs]]
+- [[midiOutputs|Sequencer#midioutputs]]
+- [[time|Sequencer#time]]
+
 
 #####methods
 
+- [[enableMasterCompressor|Sequencer#enablemastercompressor]]
+- [[configureMasterCompressor|Sequencer#configuremastercompressor]]
 - [[init|Sequencer#init]]
 - [[createNote|Sequencer#createnote]]
+- [[unlockWebAudio|Sequencer#unlockwebaudio]]
