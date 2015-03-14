@@ -34,7 +34,6 @@
 - [[FLAT|Sequencer#flat]]
 - [[ENHARMONIC_SHARP|Sequencer#enharmonic_sharp]]
 - [[ENHARMONIC_FLAT|Sequencer#enharmonic_flat]]
-
 - [['NOTE_OFF'|Sequencer#note_off]]
 - [['NOTE_ON'|Sequencer#note_on]]
 - [['POLY_PRESSURE'|Sequencer#poly_pressure]]
