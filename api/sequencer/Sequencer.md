@@ -1,5 +1,38 @@
+<br>
+#####.activeSongs
+>Object, read only
+
+Returns an object that contains all currently loaded songs. The id of the songs are the keys of the object.
+
+
+<br>
+#####.audioContext
+>AudioContext, read only
+
+Returns the AudioContext that is used by the sequencer. Note that you should have only one AudioContext instance per document.
+
+
+<br>
+#####.debugLevel
+> Number read & write
+
+ - 0 &rarr; logs errors only
+ - 1 &rarr; logs errors and warnings
+ - 2 &rarr; logs errors, warnings and info messages
+ - 3 &rarr; logs everything
+
+The default value is `0`
+
+
+
+
+
+
+
+
+<br>
 #####.noteNameMode
-*read write String*
+>String, read & write
 
 There are 4 note name modes that you can choose from:
 
@@ -28,15 +61,59 @@ In the near feature scales will be added to place the use of accidentals within 
 
 
 <br>
-#####.debugLevel
-*read write Number*
+#####.masterVolume
+>Float, read & write
 
- - 0 &rarr; logs errors only
- - 1 &rarr; logs errors and warnings
- - 2 &rarr; logs errors, warnings and info messages
- - 3 &rarr; logs everything
+Sets or gets the master volume of the sequencer. Besides setting the master volume you can set the volume of a song and of a track.
 
-The default value is `0`
+
+<br>
+#####.midiInputs
+>Array, read only
+
+Array with all available MIDI inports in alphabetical order. The MIDI inports are instances of [MIDIPort](http://www.w3.org/TR/webmidi/#midiport-interface).
+
+
+<br>
+#####.midiOutputs
+>Array, read only
+
+Array with all available MIDI outports in alphabetical order. The MIDI inports are instances of [MIDIPort](http://www.w3.org/TR/webmidi/#midiport-interface).
+
+<br>
+#####.time
+>Float, read only
+
+Returns the time seconds of the AudioContext that is used by the sequencer.
+
+
+
+<br>
+#####.enableMasterCompressor()
+> Boolean
+
+Enables or disables the master compressor. The master compressor sits between the output of the songs and the master volume:
+
+output of all songs &rarr; master compressor &rarr; master volume &rarr; destination (your audiocard)
+
+
+<br>
+#####.configureMasterCompressor()
+> Object
+
+You can configure the master compressor by passing a configuration object. You can use one or more of the following keys:
+```javascript
+  threshold; // in Decibels
+  knee; // in Decibels
+  ratio; // unit-less
+  reduction; // in Decibels
+  attack; // in Seconds
+  release; // in Seconds
+```
+
+
+See [this MDN page](https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode) for more explanation of the effect of the various keys
+
 
 <br>
 #####.init()
@@ -131,3 +208,11 @@ createNote('E', '7', 'sharp') // same as above
 ######standards
 The naming of the note is according to the [scientific pitch notation](http://en.wikipedia.org/wiki/Scientific_pitch_notation), and the numbering and the frequency of the notes follows the [Midi Tuning Standard](http://en.wikipedia.org/wiki/MIDI_Tuning_Standard). The frequency is based on the pitch set for A4; the standard pitch is 440 Hz but you can change it by setting the value `sequencer.pitch`. The [central C](http://en.wikipedia.org/wiki/Middle_C) is C4 and has with A4 = 440 Hz a frequency of 261.626 Hz.
 
+
+<br>
+#####.unlockWebAudio()
+On iOS the WebAudio context is initially muted and needs to be unmuted by user interaction, for instance when the user clicks on a button or taps on the screen. In the eventlistener of such a user interaction you can unmute the WebAudio context, see [this article](http://paulbakaus.com/tutorials/html5/web-audio-on-ios/) of Paul Bakaus for more details.
+
+The function `sequencer.unlockWebAudio()` is called when you call `song.play()`, which means that if you are calling `song.play()` in the eventlistener of a user interaction, the WebAudio context will be unmuted automatically and you don't need to worry about anything.
+
+However if you want to start your song by code, you should call `sequencer.unlockWebAudio()` on beforehand. This also applies if you call `sequencer.processEvent()` by code.
