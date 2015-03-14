@@ -60,6 +60,8 @@ In the near feature scales will be added to place the use of accidentals within 
 `D-major-molldur`&rarr; the chromatic note A# will be Bb because IV moll-dur in D is G, Bb, D and not G, A#, D.<br>
 
 
+
+
 <br>
 #####.masterVolume
 >Float, read & write
@@ -116,7 +118,7 @@ See [this MDN page](https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCom
 
 
 <br>
-#####.init()
+#####.init(onFulfilled, [onRejected])
 
 Initializes the sequencer. You must call it before you can use the sequencer. It returns a promise:
 
@@ -138,7 +140,7 @@ In general the promise only gets rejected if the browser doesn't support the Web
 
 
 <br>
-#####.createNote()
+#####.createNote(...args)
 
 Returns a note object which with the following read-only properties:
 
@@ -147,6 +149,7 @@ Returns a note object which with the following read-only properties:
 `fullName` &rarr; the name and the octave, e.g. C4 for central C<br>
 `number` &rarr; the midi note number<br>
 `frequency` &rarr; the frequency of the note<br>
+`blackKey` &rarr; whether the note is a black key or not<br>
 
 ######arguments
 ```javascript
@@ -166,11 +169,12 @@ All methods return a note object where all the above mentioned properties have t
 
 But there are also special shortcut methods for getting a property of a note based on another property:
 
- - `getNoteName()`<br>
- - `getNoteOctave()`<br>
- - `getFullNoteName()`<br>
- - `getNoteNumber()`<br>
- - `getFrequency()`<br>
+ - `getNoteName()` &rarr; createNote(...args).name<br>
+ - `getNoteOctave()` &rarr; createNote(...args).octave<br>
+ - `getFullNoteName()` &rarr; createNote(...args).fullName<br>
+ - `getNoteNumber()` &rarr; createNote(...args).number<br>
+ - `getFrequency()` &rarr; createNote(...args).frequency<br>
+ - `isBlackKey()` &rarr; createNote(...args).blackKey<br>
 
 These methods can be called with the same parameters as `createNote()`. For instance:
 
@@ -205,8 +209,35 @@ createNote('E', 7) // same as above
 createNote('E', '7') // same as above
 createNote('E', '7', 'sharp') // same as above
 ```
+
+
 ######standards
 The naming of the note is according to the [scientific pitch notation](http://en.wikipedia.org/wiki/Scientific_pitch_notation), and the numbering and the frequency of the notes follows the [Midi Tuning Standard](http://en.wikipedia.org/wiki/MIDI_Tuning_Standard). The frequency is based on the pitch set for A4; the standard pitch is 440 Hz but you can change it by setting the value `sequencer.pitch`. The [central C](http://en.wikipedia.org/wiki/Middle_C) is C4 and has with A4 = 440 Hz a frequency of 261.626 Hz.
+
+
+<br>
+#####.getNoteNumber()
+Shortcut method for `sequencer.createNote(...args).number`
+
+<br>
+#####.getNoteName()
+Shortcut method for `sequencer.createNote(...args).name`
+
+<br>
+#####.getNoteOctave()
+Shortcut method for `sequencer.createNote(...args).octave`
+
+<br>
+#####.getFullNoteName()
+Shortcut method for `sequencer.createNote(...args).fullName`
+
+<br>
+#####.getFrequency()
+Shortcut method for `sequencer.createNote(...args).frequency`
+
+<br>
+#####.isBlackKey()
+Shortcut method for `sequencer.createNote(...args).blackKey`
 
 
 <br>
