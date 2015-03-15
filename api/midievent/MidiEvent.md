@@ -9,7 +9,7 @@ Position of the event in ticks
 #####.type
 >Number, read only
 
-MIDI type of the event, see [[Sequencer|midi-messages]]
+MIDI type of the event, see [[Sequencer|sequencer#midi-messages]]
 
 
 <br>
