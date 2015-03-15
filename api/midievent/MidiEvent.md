@@ -65,7 +65,7 @@ The sum of `command` and `channel`, for example if you create a note on event fo
 #####.note
 >Object, read only
 
-A Note object based on the event's note number
+A [[Note|Note]] object based on the event's note number
 
 <br>
 #####.noteName
