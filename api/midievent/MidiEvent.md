@@ -46,7 +46,9 @@ channel 5 | 149 | 0x94
 and so on.
 
 
-
+- - -
+#####Properties
+- - -
 <br>
 #####.ticks
 >Number, read only
@@ -108,7 +110,7 @@ The sum of `command` and `channel`, for example if you create a note on event fo
 #####.note
 >Object, read only
 
-A [[Note|Note]] object based on the event's note number
+A [[Note|Sequencer#createnoteargs]] object based on the event's note number
 
 <br>
 #####.noteName
@@ -170,4 +172,17 @@ The nominator of the new time sigature, e.g. **6**/8
 The denominator of the new time sigature, e.g. 6/**8**
 
 
+- - -
+#####Methods
+- - -
+<br>
+#####.move(ticks)
+>Number
 
+<br>
+#####.moveTo(...position)
+>Position
+
+<br>
+#####.moveTo([fromPart, fromTrack, fromSong])
+>[Boolean, Boolean, Boolean]

@@ -19,3 +19,9 @@
 - [[tempo|MidiEvent#tempo]]
 - [[nominator|MidiEvent#nominator]]
 - [[denominator|MidiEvent#denominator]]
+
+
+#####methods
+
+- [[move|MidiEvent#moveticks]]
+- [[moveTo|MidiEvent#movetoticks]]
