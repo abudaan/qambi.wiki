@@ -1,5 +1,5 @@
 - - -
-######Properties
+**Properties**
 - - -
 <br>
 #####.activeSongs
@@ -96,9 +96,9 @@ Returns the time seconds of the AudioContext that is used by the sequencer.
 
 
 <br>
-- - -
+
 ######Methods
-- - -
+
 <br>
 #####.enableMasterCompressor()
 > Boolean
