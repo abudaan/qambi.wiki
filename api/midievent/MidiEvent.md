@@ -5,9 +5,11 @@ Some MIDI events are only sent over a specific channel, these events are called 
 There are 2 ways you can set a channel for an event: 1) add an extra fifth parameter to the constructor, or 2) add the zero-based value of the channel number to value of the event type. For instance we want to send a C4 note with velocity 100 over channel 5 at ticks position 480:
 
 ```javascript
-sequencer.createMidiEvent(480, sequencer.NOTE_ON, 60, 100, 5) // with additional fifth parameter
+// with additional fifth parameter
+sequencer.createMidiEvent(480, sequencer.NOTE_ON, 60, 100, 5)
 
-sequencer.createMidiEvent(480, sequencer.NOTE_ON + 4, 60, 100) // add channel to event type &rarr; note: 5 zero-based is 4
+// add channel to event type, note: 5 zero-based is 4
+sequencer.createMidiEvent(480, sequencer.NOTE_ON + 4, 60, 100)
 
 sequencer.createMidiEvent(480, 148, 60, 100) // same a above
 sequencer.createMidiEvent(480, 0x94, 60, 100) // same a above, hexadecimal
@@ -42,6 +44,8 @@ channel 3 | 147 | 0x92
 channel 4 | 148 | 0x93
 channel 5 | 149 | 0x94
 and so on.
+
+
 
 <br>
 #####.ticks
