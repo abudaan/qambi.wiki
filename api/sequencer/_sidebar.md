@@ -31,7 +31,7 @@
 
 
 
-#####statics
+#####note name modes
 - [[SHARP|Sequencer#sharp]]
 - [[FLAT|Sequencer#flat]]
 - [[ENHARMONIC_SHARP|Sequencer#enharmonic_sharp]]

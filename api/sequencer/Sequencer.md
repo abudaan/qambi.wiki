@@ -1,5 +1,5 @@
 - - -
-**Properties**
+######Properties
 - - -
 <br>
 #####.activeSongs
@@ -97,7 +97,7 @@ Returns the time seconds of the AudioContext that is used by the sequencer.
 
 <br>
 - - -
-**Methods**
+######Methods
 - - -
 <br>
 #####.enableMasterCompressor()
@@ -300,7 +300,7 @@ However if you want to start your song by code, you should call `sequencer.unloc
 
 <br>
 - - -
-**Note name modes**
+######Note name modes
 - - -
 <br>
 #####.SHARP
@@ -322,7 +322,7 @@ Notename mode, uses note names: Dbb, Db, Ebb, Eb, Fb, Gbb, Gb, Abb, Ab, Bbb, Bb,
 
 <br>
 - - -
-**MIDI Messages**
+######MIDI Messages
 - - -
 *Channel voice commands:*
 <br>
