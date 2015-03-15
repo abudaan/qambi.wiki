@@ -1,8 +1,44 @@
 ####MIDI Events
 
-Some MIDI events are only sent over a specific channel, these events are called channel events.
+Some MIDI events are only sent over a specific channel, these events are called channel events. Note on and note off events are examples of channel events. By default, all MIDI events are sent to channel 1. You only have to worry about channel numbers if you want to use external soft- or hardware devices for playback or processing of  MIDI events.
 
+There are 2 ways you can set a channel for an event: 1) add an extra fifth parameter to the constructor, or 2) add the zero-based value of the channel number to value of the event type. For instance we want to send a C4 note with velocity 100 over channel 5 at ticks position 480:
 
+```javascript
+sequencer.createMidiEvent(480, sequencer.NOTE_ON, 60, 100, 5) // with additional fifth parameter
+
+sequencer.createMidiEvent(480, sequencer.NOTE_ON + 4, 60, 100) // add channel to event type &rarr; note: 5 zero-based is 4
+
+sequencer.createMidiEvent(480, 148, 60, 100) // same a above
+sequencer.createMidiEvent(480, 0x94, 60, 100) // same a above, hexadecimal
+```
+
+In the second way, you pass a so called status byte instead of an event type. A status byte is the sum of a command and a zero-based channel number. This is according to the MIDI standard. The MIDI protocol is very efficient and it doesn't want to use an extra byte for the channel number, so instead the event type (command) and channel number are combined in one single byte:
+
+|NOTE OFF | 128 | 0x80|
+|channel 1 | 128 | 0x80|
+|channel 2 | 129 | 0x81|
+|channel 3 | 130 | 0x82|
+|channel 4 | 131 | 0x83|
+|channel 5 | 132 | 0x84|
+|channel 6 | 133 | 0x85|
+|channel 7 | 134 | 0x86|
+|channel 8 | 135 | 0x87|
+|channel 9 | 136 | 0x88|
+|channel 10 | 137 | 0x89|
+|channel 11 | 138 | 0x8A|
+|channel 12 | 139 | 0x8B|
+|channel 13 | 140 | 0x8C|
+|channel 14 | 141 | 0x8D|
+|channel 15 | 142 | 0x8E|
+|channel 16 | 143 | 0x8F|
+|NOTE ON | 144 | 0x90|
+|channel 1 | 145 | 0x90|
+|channel 2 | 146 | 0x91|
+|channel 3 | 147 | 0x92|
+|channel 4 | 148 | 0x93|
+|channel 5 | 149 | 0x94|
+and so on.
 
 <br>
 #####.ticks

@@ -128,6 +128,8 @@ sequencer.createMidiEvent(1920, sequencer.TIME_SIGNATURE, 6, 8) // changes the t
 
 ```
 
+[[Read more|MidiEvent]]
+
 <br>
 #####.createPart([name])
 > [String]
