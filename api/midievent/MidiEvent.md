@@ -15,8 +15,8 @@ sequencer.createMidiEvent(480, 0x94, 60, 100) // same a above, hexadecimal
 
 In the second way, you pass a so called status byte instead of an event type. A status byte is the sum of a command and a zero-based channel number. This is according to the MIDI standard. The MIDI protocol is very efficient and it doesn't want to use an extra byte for the channel number, so instead the event type (command) and channel number are combined in one single byte:
 
-type|decimal|hexadecimal
------------|-----|-----
+type/channel|decimal|hexadecimal
+---|---|---
 NOTE OFF   | 128 | 0x80
 channel 1  | 128 | 0x80
 channel 2  | 129 | 0x81
