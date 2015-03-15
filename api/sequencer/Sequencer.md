@@ -96,8 +96,7 @@ Returns the time seconds of the AudioContext that is used by the sequencer.
 
 
 <br>
-
-######Methods
+#####Methods
 
 <br>
 #####.enableMasterCompressor()
