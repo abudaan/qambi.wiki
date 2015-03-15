@@ -63,26 +63,32 @@ The sum of `command` and `channel`, for example if you create a note on event fo
 
 <br>
 #####.note
+>Object, read only
 A Note object based on the event's note number
 
 <br>
 #####.noteName
+>String, read only
 The full note name of event's note, e.g. C4
 
 <br>
 #####.noteNumber
+>Number, read only
 The note number, same as `data1`
 
 <br>
 #####.velocity
+>Number, read only
 The velocity, same as `data1`
 
 <br>
 #####.octave
+>Number, read only
 The octave of the event's note.
 
 <br>
 #####.frequency
+>Float, read only
 The frequency of the event's note.
 
 
@@ -93,6 +99,7 @@ The frequency of the event's note.
 
 <br>
 #####.tempo
+>Number, read only
 The tempo in BPM of the tempo event
 
 <br>
@@ -102,10 +109,12 @@ The tempo in BPM of the tempo event
 
 <br>
 #####.nominator
+>Number, read only
 The nominator of the new time sigature, e.g. **6**/8
 
 <br>
 #####.denominator
+>Number, read only
 The denominator of the new time sigature, e.g. 6/**8**
 
 
