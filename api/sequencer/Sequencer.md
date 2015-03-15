@@ -1,5 +1,4 @@
 - - -
-<a name="properties">
 #####Properties
 - - -
 <br>
@@ -112,8 +111,8 @@ output of all songs &rarr; master compressor &rarr; master volume &rarr; destina
 
 
 <br>
-#####.createMidiEvent(ticks, eventType, data1, [data2])
-> Number, Number, Number, [Number]
+#####.createMidiEvent(ticks, eventType, data1, [data2, channel])
+> Number, Number, Number, [Number, Number]
 
 Creates a new MidiEvent of MIDI event type `eventType` on position `ticks`. The parameter `data2` is optional because not all MIDI event types require this extra parameter.
 
@@ -303,7 +302,6 @@ However if you want to start your song by code, you should call `sequencer.unloc
 
 <br>
 - - -
-<a name="note-name-modes">
 ######Note name modes
 - - -
 <br>
@@ -326,7 +324,6 @@ Notename mode, uses note names: Dbb, Db, Ebb, Eb, Fb, Gbb, Gb, Abb, Ab, Bbb, Bb,
 
 <br>
 - - -
-<a name="midi-messages">
 ######MIDI Messages
 - - -
 *Channel voice commands:*

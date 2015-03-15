@@ -1,3 +1,9 @@
+####MIDI Events
+
+Some MIDI events are only sent over a specific channel, these events are called channel events.
+
+
+
 <br>
 #####.ticks
 >Number, read only
@@ -9,7 +15,7 @@ Position of the event in ticks
 #####.type
 >Number, read only
 
-MIDI type of the event, see [[Sequencer|sequencer#midi-messages]]
+MIDI type of the event, see [[Sequencer|sequencer#note_off]]
 
 
 <br>
@@ -28,27 +34,26 @@ The data2 byte of the MIDI event.
 <br>
 - - -
 *only available for channel events:*
-- - -
 
 
 #####.channel
 >Number, read only
 
-Only available for channel events: the MIDI channel that this event gets sent to during playback. Has only effect if you send MIDI event to an external soft- or hardware MIDI device.
+The MIDI channel that this event gets sent to during playback. Has only effect if you send MIDI event to an external soft- or hardware MIDI device.
 
 
 <br>
 #####.command
 >Number, read only
 
-Only available for channel events, has the same value a `type`
+Has the same value a `type`
 
 
 <br>
 #####.status
 >Number, read only
 
-Only available for channel events, is the sum of `command` and `channel`, for example if you create a note on event for channel 3, the value of `status` will be 144 + 3 = 147.
+The sum of `command` and `channel`, for example if you create a note on event for channel 3, the value of `status` will be 144 + 3 = 147.
 
 
 <br>
@@ -58,21 +63,27 @@ Only available for channel events, is the sum of `command` and `channel`, for ex
 
 <br>
 #####.note
+A Note object based on the event's note number
 
 <br>
 #####.noteName
+The full note name of event's note, e.g. C4
 
 <br>
 #####.noteNumber
+The note number, same as `data1`
 
 <br>
 #####.velocity
+The velocity, same as `data1`
 
 <br>
 #####.octave
+The octave of the event's note.
 
 <br>
 #####.frequency
+The frequency of the event's note.
 
 
 <br>
@@ -82,7 +93,7 @@ Only available for channel events, is the sum of `command` and `channel`, for ex
 
 <br>
 #####.tempo
-
+The tempo in BPM of the tempo event
 
 <br>
 - - -
@@ -91,9 +102,11 @@ Only available for channel events, is the sum of `command` and `channel`, for ex
 
 <br>
 #####.nominator
+The nominator of the new time sigature, e.g. **6**/8
 
 <br>
 #####.denominator
+The denominator of the new time sigature, e.g. 6/**8**
 
 
 
