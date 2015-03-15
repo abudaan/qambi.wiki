@@ -1,3 +1,6 @@
+- - -
+**Properties**
+- - -
 <br>
 #####.activeSongs
 >Object, read only
@@ -90,6 +93,12 @@ Returns the time seconds of the AudioContext that is used by the sequencer.
 
 
 
+
+
+<br>
+- - -
+**Methods**
+- - -
 <br>
 #####.enableMasterCompressor()
 > Boolean
@@ -97,6 +106,45 @@ Returns the time seconds of the AudioContext that is used by the sequencer.
 Enables or disables the master compressor. The master compressor sits between the output of the songs and the master volume:
 
 output of all songs &rarr; master compressor &rarr; master volume &rarr; destination (your audiocard)
+
+
+<br>
+#####.createMidiEvent(ticks, eventType, data1, [data2])
+> Number, Number, Number, [Number]
+
+Creates a new MidiEvent of MIDI event type `eventType` on position `ticks`. The parameter `data2` is optional because not all MIDI event types require this extra parameter.
+
+```javascript
+sequencer.createMidiEvent(0, sequencer.NOTE_ON, 60, 100) // creates a note on event for C4 with velocity 100 at ticks position 0
+sequencer.createMidiEvent(480, sequencer.NOTE_OFF, 60) // creates a note off for the same note 480 ticks later
+
+// if you set the velocity of a note on event to 0, it will be interpreted as a note off event
+sequencer.createMidiEvent(480, sequencer.NOTE_ON, 60, 0) // same as above
+
+
+sequencer.createMidiEvent(1920, sequencer.TIME_SIGNATURE, 6, 8) // changes the time signature to 6/8 at ticks 1920
+
+```
+
+<br>
+#####.createPart([name])
+> [String]
+
+Creates a new Part, you can provide a name, if left empty the name of the part will be the same as its globally unique id.
+
+
+<br>
+#####.createTrack([name])
+> [String]
+
+Creates a new Track, you can provide a name, if left empty the name of the track will be the same as its globally unique id.
+
+
+<br>
+#####.createSong([config])
+> [Object]
+
+Creates a new Song based on the data provided in the configurarion object, see [[Song|Song]].
 
 
 <br>
@@ -250,9 +298,10 @@ However if you want to start your song by code, you should call `sequencer.unloc
 
 
 
-
-
-
+<br>
+- - -
+**Note name modes**
+- - -
 <br>
 #####.SHARP
 Notename mode, uses note names: C, C#, D, D#, E, F, F#, G, G#, A, A#, B
@@ -272,82 +321,42 @@ Notename mode, uses note names: Dbb, Db, Ebb, Eb, Fb, Gbb, Gb, Abb, Ab, Bbb, Bb,
 
 
 <br>
+- - -
+**MIDI Messages**
+- - -
+*Channel voice commands:*
+<br>
 #####.NOTE_OFF
-MIDI event type number 128
+MIDI command 128
 
 <br>
 #####.NOTE_ON
-MIDI event type number 144
+MIDI command 144
 
 
 <br>
 #####.POLY_PRESSURE
-MIDI event type number 160
+MIDI command 160
 
 <br>
 #####.CONTROL_CHANGE
-MIDI event type number 176
+MIDI command 176
 
 <br>
 #####.PROGRAM_CHANGE
-MIDI event type number 192
+MIDI command 192
 
 <br>
 #####.CHANNEL_PRESSURE
-MIDI event type number 208
+MIDI command 208
 
 <br>
 #####.PITCH_BEND
-MIDI event type number 224
+MIDI command 224
+
 
 <br>
-#####.SYSTEM_EXCLUSIVE
-MIDI event type number 240
-
-<br>
-#####.MIDI_TIMECODE
-MIDI event type number 241
-
-<br>
-#####.SONG_POSITION
-MIDI event type number 242
-
-<br>
-#####.SONG_SELECT
-MIDI event type number 243
-
-<br>
-#####.TUNE_REQUEST
-MIDI event type number 246
-
-<br>
-#####.EOX
-MIDI event type number 247
-
-<br>
-#####.TIMING_CLOCK
-MIDI event type number 248
-
-<br>
-#####.START
-MIDI event type number 250
-
-<br>
-#####.CONTINUE
-MIDI event type number 251
-
-<br>
-#####.STOP
-MIDI event type number 252
-
-<br>
-#####.ACTIVE_SENSING
-MIDI event type number 254
-
-<br>
-#####.SYSTEM_RESET
-MIDI event type number 255
-
+*Other MIDI messages:*
 <br>
 #####.TEMPO
 Tempo event, used to change the tempo of a song.
@@ -360,3 +369,52 @@ Time signature event, used to change the time signature of a song.
 #####.END_OF_TRACK
 Event that indicates the end of a track
 
+<!--
+<br>
+#####.SYSTEM_EXCLUSIVE
+MIDI status 240
+
+<br>
+#####.MIDI_TIMECODE
+MIDI status 241
+
+<br>
+#####.SONG_POSITION
+MIDI status 242
+
+<br>
+#####.SONG_SELECT
+MIDI status 243
+
+<br>
+#####.TUNE_REQUEST
+MIDI status 246
+
+<br>
+#####.EOX
+MIDI status 247
+
+<br>
+#####.TIMING_CLOCK
+MIDI status 248
+
+<br>
+#####.START
+MIDI status 250
+
+<br>
+#####.CONTINUE
+MIDI status 251
+
+<br>
+#####.STOP
+MIDI status 252
+
+<br>
+#####.ACTIVE_SENSING
+MIDI status 254
+
+<br>
+#####.SYSTEM_RESET
+MIDI status 255
+-->

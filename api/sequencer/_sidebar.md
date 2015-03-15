@@ -2,7 +2,6 @@
 
 
 #####properties
-
 - [[activeSongs|Sequencer#activesongs]]
 - [[audioContext|Sequencer#audiocontext]]
 - [[debugLevel|Sequencer#debuglevel]]
@@ -14,9 +13,12 @@
 
 
 #####methods
-
 - [[enableMasterCompressor|Sequencer#enablemastercompressor]]
 - [[configureMasterCompressor|Sequencer#configuremastercompressor]]
+- [[createMidiEvent|Sequencer#createmidievent]]
+- [[createPart|Sequencer#createpart]]
+- [[createTrack|Sequencer#createtrack]]
+- [[createSong|Sequencer#createsong]]
 - [[init|Sequencer#init]]
 - [[createNote|Sequencer#createnote]]
 - [[getNoteNumber|Sequencer#getnotenumber]]
@@ -34,6 +36,9 @@
 - [[FLAT|Sequencer#flat]]
 - [[ENHARMONIC_SHARP|Sequencer#enharmonic_sharp]]
 - [[ENHARMONIC_FLAT|Sequencer#enharmonic_flat]]
+
+
+#####MIDI event commands
 - [[NOTE_OFF|Sequencer#note_off]]
 - [[NOTE_ON|Sequencer#note_on]]
 - [[POLY_PRESSURE|Sequencer#poly_pressure]]
