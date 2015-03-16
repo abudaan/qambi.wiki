@@ -23,5 +23,9 @@
 
 #####methods
 
+- [[clone|MidiEvent#clone]]
 - [[move|MidiEvent#moveticks]]
 - [[moveTo|MidiEvent#movetoticks]]
+- [[transpose|MidiEvent#transposesemitones]]
+- [[setPitch|MidiEvent#setpitchnotenumber]]
+- [[reset|MidiEvent#resetfromparttrue-fromtracktrue-fromsongtrue]]
