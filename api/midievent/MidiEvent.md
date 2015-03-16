@@ -50,6 +50,19 @@ and so on.
 #####Properties
 - - -
 <br>
+#####.id
+>String, read only
+
+Unique id of the event. The id start with an M, followed by the event number and the date in milliseconds.
+
+
+<br>
+#####.eventNumber
+>Number, read only
+
+Consecutive number of the event. The number starts at 0 every time the sequencer is initialized.
+
+<br>
 #####.ticks
 >Number, read only
 
@@ -76,6 +89,13 @@ The data1 byte of the MIDI event.
 
 The data2 byte of the MIDI event.
 
+
+<br>
+#####.muted
+>Boolean, read & write
+
+Mutes or unmutes the event.
+
 <br>
 - - -
 *only available for channel events:*
@@ -84,14 +104,14 @@ The data2 byte of the MIDI event.
 #####.channel
 >Number, read only
 
-The MIDI channel that this event gets sent to during playback. Has only effect if you send MIDI event to an external soft- or hardware MIDI device.
+The MIDI channel that this event gets sent to during playback. Has only effect if you send event to an external soft- or hardware MIDI device.
 
 
 <br>
 #####.command
 >Number, read only
 
-Has the same value a `type`
+Has the same value a `type`.
 
 
 <br>
@@ -176,13 +196,46 @@ The denominator of the new time sigature, e.g. 6/**8**
 #####Methods
 - - -
 <br>
+#####.clone()
+
+Returns a clone of the MidiEvent. All members are copied to a new MidiEvent instance, so `id` and `eventNumber` of the clone are unique.
+
+<br>
 #####.move(ticks)
 >Number
+
+Set the add or subtracts ticks from the ticks value of the event.
+
 
 <br>
 #####.moveTo(...position)
 >Position
 
+Sets the ticks value of the event to the ticks value of the provided position. See [[position|Position]]. You can only use this method on events that already have been added to a song. This is because calculating the position depends on the song's tempo and time-signature events.
+
+```javascript
+let event = sequencer.createMidiEvent(0, sequencer.NOTE_ON, 60, 100);
+
+// move event to the first beat of the fifth bar
+event.moveTo('barsandbeats', 5, 1, 1, 0)
+```
+
 <br>
-#####.moveTo([fromPart, fromTrack, fromSong])
+#####.transpose(semitones)
+>Number
+
+Transposes the event by the provided number of semitones. Float values are rounded to whole numbers. You can provide both negative and positive numbers.
+
+
+<br>
+#####.setPitch(noteNumber)
+>Number
+
+Transposes the event to the provided MIDI note number.
+
+
+<br>
+#####.reset([fromPart=true, fromTrack=true, fromSong=true])
 >[Boolean, Boolean, Boolean]
+
+If an event is added to a part, that part is referenced by the member `part` of the event. If the part is added to a track, that track is referenced by the member `track` of the event. And if the track is added to a song, that song is referenced by the `song` member of the event. With the method `reset` you can clear these references. The method is called automatically as soon as you remove the event from a part, a track or a song, so you shouldn't have to use this method very often.
