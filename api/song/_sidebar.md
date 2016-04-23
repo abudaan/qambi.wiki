@@ -2,5 +2,5 @@
 
 
 #####methods
-- [[addTracks|Song#addTracks]]
-- [[addTimeEvents|Song#addTimeEvents]]
+- [[addTracks|Song#songgettracks]]
+- [[addTimeEvents|Song#songaddtimeeventsevent]]
