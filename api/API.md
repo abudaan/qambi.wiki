@@ -1,4 +1,3 @@
-- [[Sequencer]]
 - [[Song]]
 - [[Track]]
 - [[MidiEvent]]
