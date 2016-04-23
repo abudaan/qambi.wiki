@@ -16,3 +16,31 @@ The following song parameters can be set by the settings object:
  - loop (false)
  - playbackSpeed (1)
  - autoQuantize (false)
+
+
+
+#####Song.addTracks(...tracks)
+
+Adds on or more tracks to the song
+
+
+#####Song.addTimeEvents(...mevent)
+
+Adds on or more time events to the song. Time events are MIDIEvent instances with a data1 value of 0x51 (tempo event) or 0x58 (time signature)
+
+
+#####Song.start(position: number)
+
+Starts playing the song from the provided position in milliseconds. If you omit this parameter, the song will start from the beginning
+
+#####Song.stop()
+
+
+#####Song.stopAllSounds()
+
+
+
+#####Song.getTracks()
+#####Song.getParts()
+#####Song.getEvents()
+#####Song.getNotes()
