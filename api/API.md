@@ -2,3 +2,4 @@
 - [[Track]]
 - [[MidiEvent]]
 - [[AudioEvent]]
+- [[Instrument]]
