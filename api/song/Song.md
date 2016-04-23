@@ -1,4 +1,4 @@
-####Song(settings: object)
+#####Song(settings: object)
 
 Creates a new song, the settings object is not mandatory.
 
