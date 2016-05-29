@@ -4,3 +4,4 @@
 #####methods
 - [[addTracks|Song#songgettracks]]
 - [[addTimeEvents|Song#songaddtimeeventsevent]]
+- [[getNotes|Song#getNotes]]

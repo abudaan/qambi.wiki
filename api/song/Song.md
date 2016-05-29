@@ -50,4 +50,5 @@ Starts playing the song from the provided position in milliseconds. If you omit 
 #####Song.getEvents()
 
 <br>
+<a name='getNotes'>
 #####Song.getNotes()
