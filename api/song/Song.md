@@ -1,4 +1,4 @@
-#####Song(settings: object)
+##### Song(settings: object)
 
 Creates a new song, the settings object is not mandatory.
 
@@ -19,36 +19,36 @@ The following song parameters can be set by the settings object:
 
 
 
-#####Song.addTracks(...tracks)
+##### Song.addTracks(...tracks)
 
 Adds on or more tracks to the song
 
 <br>
-#####Song.addTimeEvents(...event)
+##### Song.addTimeEvents(...event)
 
 Adds on or more time events to the song. Time events are MIDIEvent instances with a data1 value of 0x51 (tempo event) or 0x58 (time signature)
 
 <br>
-#####Song.play(position: number)
+##### Song.play(position: number)
 
 Starts playing the song from the provided position in milliseconds. If you omit this parameter, the song will start from the beginning
 
 <br>
-#####Song.stop()
+##### Song.stop()
 
 <br>
-#####Song.stopAllSounds()
+##### Song.stopAllSounds()
 
 
 <br>
-#####Song.getTracks()
+##### Song.getTracks()
 
 <br>
-#####Song.getParts()
+##### Song.getParts()
 
 <br>
-#####Song.getEvents()
+##### Song.getEvents()
 
 <br>
 <a name='getNotes'>
-#####Song.getNotes()
+##### Song.getNotes()
